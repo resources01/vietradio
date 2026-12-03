@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>VIET Radio – Đài phát thanh Việt Ngữ</title>
+    <link rel="icon" href="assets/img/favicon.svg">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>try { document.documentElement.dataset.bsTheme = sessionStorage.getItem('vr-theme') || 'light' } catch (e) { }</script>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#nav" data-bs-offset="90" tabindex="0">
+
+    <nav class="navbar navbar-expand-lg fixed-top vr-nav">
+        <div class="container">
+            <a class="navbar-brand brand" href="#home"><i class="fa-solid fa-tower-broadcast"></i>
+                VIET<span>RADIO</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+                aria-controls="nav" aria-expanded="false" aria-label="Menu"><i class="fa-solid fa-bars"></i><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#shows">Shows</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="tools">
+                    <div class="social">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                    <div class="ctl">
+                        <button id="themeBtn" class="btn-theme" aria-label="Light / Dark"><i
+                                class="fa-solid fa-moon"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="container">
+            <p class="listen"><i class="fa-solid fa-radio"></i> Listen on VIET Radio <b>HOUSTON – 1560 AM</b> |
+                <b>DALLAS – 1480 AM</b></p>
+            <div class="row g-3 hero-row">
+                <!-- <aside class="col-6 col-lg-2 order-2 order-lg-1">
+                    <a class="poster" href="#contact"><img src="assets/img/poster-1.jpg" alt=""><span class="ad">Ads</span><span class="pt"><b>ON AIR</b>Quảng cáo cùng VIET Radio<small>+1 713.469.9000</small></span></a>
+                </aside> -->
+                <div class="col-12 col-lg-10 order-1 order-lg-2">
+                    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel"
+                        data-bs-interval="3000">
+                        <div class="carousel-indicators">
+                            <button data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
+                                aria-label="Slide 1"></button>
+                            <button data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <picture>
+                                    <source media="(max-width:575.98px)" srcset="assets/img/banner-01.jpg"><img
+                                        src="assets/img/banner-01.jpg" alt="" class="d-block w-100">
+                                </picture>
+                                <div class="cap">
+                                    <h1>WE ARE LIVE 24/7</h1>
+                                    <p>Đài phát thanh Việt Ngữ</p><a class="btn btn-vr" href="#shows">More
+                                        information</a>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <picture>
+                                    <source media="(max-width:575.98px)" srcset="assets/img/banner-02.jpg"><img
+                                        style="object-position:12% center" src="assets/img/banner-02.jpg" alt=""
+                                        class="d-block w-100">
+                                </picture>
+                                <div class="cap">
+                                    <h2>VIET RADIO</h2>
+                                    <p>Houston 1560 AM | Dallas 1480 AM</p><a class="btn btn-vr" href="#shows">More
+                                        information</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="col-12 col-lg-2 order-3">
+                    <div id="adCarousel" class="carousel slide carousel-fade ad-carousel" data-bs-ride="carousel"
+                        data-bs-interval="3000" aria-label="Quảng cáo">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active"><a class="poster" href="#contact">
+                                    <picture>
+                                        <source media="(max-width:991.98px)" srcset="assets/img/poster-2-m.jpg"><img
+                                            src="assets/img/poster-2.jpg" alt="">
+                                    </picture><span class="ad">Ads</span><span class="pt"><b>TÀI TRỢ</b>Đồng hành cùng
+                                        chương trình<small>info@vietradio.com</small></span>
+                                </a></div>
+                            <div class="carousel-item"><a class="poster" href="#contact">
+                                    <picture>
+                                        <source media="(max-width:991.98px)" srcset="assets/img/poster-1-m.jpg"><img
+                                            src="assets/img/poster-1.jpg" alt="">
+                                    </picture><span class="ad">Ads</span><span class="pt"><b>ON AIR</b>Quảng cáo cùng
+                                        VIET Radio<small>+1 713.469.9000</small></span>
+                                </a></div>
+                            <div class="carousel-item"><a class="poster" href="#home">
+                                    <picture>
+                                        <source media="(max-width:991.98px)" srcset="assets/img/poster-3-m.jpg"><img
+                                            src="assets/img/poster-3.jpg" alt="">
+                                    </picture><span class="ad">Ads</span><span class="pt"><b>LIVE 24/7</b>Houston 1560
+                                        AM | Dallas 1480 AM<small>vietradio.com</small></span>
+                                </a></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </header>
+
+    <ul id="showData" hidden data-img-base="https://vietradio.com/wp-content/uploads/2017/07/">
+        <li data-img="chaobinhminh360.jpg" data-days="Monday - Friday" data-time="7:00AM - 8:00AM">CHÀO BÌNH MINH</li>
+        <li data-img="cafesang360.jpg" data-days="Monday - Friday" data-time="8:00AM - 9:10AM">CAFE SÁNG</li>
+        <li data-img="sport360.jpg" data-days="Saturday &amp; Sunday" data-time="10:00AM - 11:00AM">SPORT</li>
+        <li data-img="diendanthoisu360.jpg" data-days="Mon - Wed - Fri" data-time="11:00AM - 12:00PM">DIỄN ĐÀN THỜI SỰ
+        </li>
+        <li data-img="phatthanhhocduong360.jpg" data-days="Monday" data-time="1:00PM - 2:00PM">PHÁT THANH HỌC ĐƯỜNG</li>
+        <li data-img="kinhtetaichanh.jpg" data-days="Monday - Friday" data-time="9:10AM - 9:30AM">KINH TẾ TÀI CHÁNH</li>
+        <li data-img="phucloixahoi360.jpg" data-days="Wednesday" data-time="1:00PM - 2:00PM">Y TẾ &amp; PHÚC LỢI XÃ HỘI
+        </li>
+        <li data-img="ditrunhaptich.jpg" data-days="Monday" data-time="6:00PM - 7:00PM">DI TRÚ NHẬP TỊCH</li>
+        <li data-img="khoedep360.jpg" data-days="Tuesday &amp; Saturday" data-time="7:00PM - 8:00PM">KHOẺ ĐẸP VỚI DIỆU
+            THẢO</li>
+        <li data-img="gogo-cuoituan.jpg" data-days="Friday" data-time="7:00PM - 7:30PM">GO GO CUỐI TUẦN</li>
+        <li data-img="tiengnoi-haingoai.jpg" data-days="Sunday" data-time="3:00PM - 4:00PM">TIẾNG NÓI TUỔI TRẺ HẢI NGOẠI
+        </li>
+        <li data-img="co-nhac.jpg" data-days="Sunday" data-time="6:00PM - 7:00PM">CỔ NHẠC</li>
+        <li data-img="nhac-thinhphong.jpg" data-days="Thursday" data-time="7:00PM - 8:00PM">TÌNH HÁT</li>
+        <li data-img="moingay-mottruyen.jpg" data-days="Monday - Sunday" data-time="9:30PM - 10:00PM">MỖI NGÀY MỘT
+            TRUYỆN</li>
+        <li data-img="cainha-nha-cua-minh.jpg" data-days="Saturday" data-time="5:00PM - 6:00PM">CÁI NHÀ LÀ NHÀ CỦA TA
+        </li>
+        <li data-img="dientoan.jpg" data-days="Sunday" data-time="11:00AM - 12:00PM">ĐIỆN TOÁN</li>
+        <li data-img="chinhtri-dong-chinh.jpg" data-days="Sunday" data-time="12:30PM - 1:00PM">CHÍNH TRỊ DÒNG CHÍNH</li>
+        <li data-img="nhac-thinhphong.jpg" data-days="Monday" data-time="3:00PM - 3:30PM">NHẠC THÍNH PHÒNG</li>
+        <li data-img="xe-doisong.jpg" data-days="Saturday" data-time="11:00AM - 12:00PM">XE VÀ ĐỜI SỐNG</li>
+    </ul>
+
+    <!-- Shows -->
+    <section id="shows" class="shows" data-fx="marquee">
+        <div class="container">
+            <h2>Shows</h2>
+            <div class="stage"></div>
+        </div>
+    </section>
+    <!-- <section id="shows-2" class="shows" data-fx="coverflow"><div class="container"><h2>Shows <span class="opt">Option 02</span></h2><div class="stage"></div></div></section>
+    <section id="shows-3" class="shows" data-fx="cassette"><div class="container"><h2>Shows <span class="opt">Option 03</span></h2><div class="stage"></div></div></section>
+    <section id="shows-4" class="shows" data-fx="fan"><div class="container"><h2>Shows <span class="opt">Option 04</span></h2><div class="stage"></div></div></section>
+    <section id="shows-5" class="shows" data-fx="dial"><div class="container"><h2>Shows <span class="opt">Option 05</span></h2><div class="stage"></div></div></section>
+    <section id="shows-6" class="shows" data-fx="cylinder"><div class="container"><h2>Shows <span class="opt">Option 06</span></h2><div class="stage"></div></div></section>
+    <section id="shows-7" class="shows" data-fx="wheel"><div class="container"><h2>Shows <span class="opt">Option 07</span></h2><div class="stage"></div></div></section>
+    <section id="shows-8" class="shows" data-fx="lanes"><div class="container"><h2>Shows <span class="opt">Option 08</span></h2><div class="stage"></div></div></section>
+    <section id="shows-9" class="shows" data-fx="clothes"><div class="container"><h2>Shows <span class="opt">Option 09</span></h2><div class="stage"></div></div></section> -->
+    <!-- <section id="shows-10" class="shows" data-fx="accordion"><div class="container"><h2>Shows <span class="opt">Option 10</span></h2><div class="stage"></div></div></section> -->
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="contact" class="foot">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <a class="brand" href="#home"><i class="fa-solid fa-tower-broadcast"></i> VIET<span>RADIO</span></a>
+                    <p class="mt-3">VIET Radio Houston 1560AM | Dallas 1480AM sẽ đồng hành cùng quý vị 24 giờ mỗi ngày
+                        với những chương trình tin tức cập nhật, phóng sự, hội thoại, giải trí...</p>
+                </div>
+                <div class="col-lg-6">
+                    <ul class="list-unstyled contact">
+                        <!-- <li><i class="fa-solid fa-location-dot"></i><span>9999 Bellaire Blvd., Ste. 1122, Houston, TX 77036</span></li> -->
+                        <li><i class="fa-solid fa-phone"></i><a href="tel:+17134699000">+1 713.469.9000</a></li>
+                        <li><i class="fa-solid fa-envelope"></i><a
+                                href="mailto:info@vietradio.com">info@vietradio.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="copy">© 2026 VIET Radio</p>
+        </div>
+    </footer>
+
+    <div class="player" id="player">
+        <button id="pBtn" class="pbtn" aria-label="Play / Pause"><i class="fa-solid fa-play"></i></button>
+        <div class="pinfo"><b id="pTitle">VIET Radio – Live</b><small id="pSub">Bấm vào một show để nghe trực
+                tiếp</small></div>
+        <div class="pst"><button data-st="hou" class="on">HOU 1560 AM</button><button data-st="dfw">DFW 1480 AM</button>
+        </div>
+        <audio id="audio" preload="none"
+            data-hou="https://ice1.somafm.com/groovesalad-128-mp3 https://ice.somafm.com/groovesalad https://stream.radioparadise.com/mp3-128"
+            data-dfw="https://ice1.somafm.com/illstreet-128-mp3 https://ice.somafm.com/illstreet https://stream.radioparadise.com/mp3-128"></audio>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
