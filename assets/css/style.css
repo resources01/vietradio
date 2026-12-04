@@ -83,7 +83,7 @@ footer {
 
 .brand i {
     color: var(--red);
-    margin-right: .3rem;
+    margin-right: .2rem;
     font-size: 1.3rem
 }
 
@@ -1273,6 +1273,18 @@ body {
 .foot-c1 {
     display: flex;
     align-items: center
+}
+
+.brand-lgg {
+    display: flex;
+    align-items: center;
+    gap: .18em;
+    font-size: 26px;
+    line-height: 1
+}
+.brand-lgg i {
+    font-size: 0.8em;
+    margin: 0 .1em 0 0
 }
 
 .brand-lg {
