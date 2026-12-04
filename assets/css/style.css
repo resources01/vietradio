@@ -1260,7 +1260,7 @@ body {
 }
 
 .foot .brand {
-    color: var(--ink)
+    color: #0022a0
 }
 
 .foot-grid {
@@ -1349,7 +1349,7 @@ body {
     }
 
     .brand-lg {
-        font-size: 3rem
+        font-size: 2rem
     }
 }
 
