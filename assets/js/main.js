@@ -7,21 +7,25 @@ const tb=$('#themeBtn'),setT=t=>{d.dataset.bsTheme=t;save('vr-theme',t);tb.inner
 setT(d.dataset.bsTheme);tb.onclick=()=>setT(d.dataset.bsTheme=='dark'?'light':'dark');
 /* Đóng menu mobile sau khi chọn */
 $$('#nav .nav-link').forEach(a=>a.addEventListener('click',()=>bootstrap.Collapse.getInstance($('#nav'))?.hide()));
-/* Player: mỗi đài có thể có NHIỀU link (cách nhau bằng khoảng trắng), lỗi link nào thì tự thử link kế tiếp */
-const au=$('#audio'),pb=$('#pBtn'),pt=$('#pTitle'),ps=$('#pSub'),L={hou:'Houston 1560 AM',dfw:'Dallas 1480 AM'};let st='hou',urls=[],ui=0,tm;
-const tryNext=()=>{clearTimeout(tm);if(ui>=urls.length){ps.textContent='Không phát được – kiểm tra link stream hoặc mạng';return}
- au.src=urls[ui++];ps.textContent=`Đang kết nối… (${ui}/${urls.length})`;
- au.play().catch(e=>{if(e.name=='NotAllowedError')ps.textContent='Trình duyệt chặn tự phát – bấm nút Play'});
+/* Player: không còn thanh player. Bấm nút HOUSTON / DALLAS hoặc bấm vào một show để nghe trực tiếp.
+   Mỗi đài có thể có NHIỀU link (cách nhau bằng khoảng trắng), link nào lỗi thì tự thử link kế tiếp. */
+const au=$('#audio'),msg=$('#liveMsg'),btns=$$('[data-st]'),L={hou:'Houston 1560AM',dfw:'Dallas 1480AM'};
+let st='hou',urls=[],ui=0,tm,mt,cur='';
+const say=(t,ms)=>{clearTimeout(mt);msg.textContent=t;msg.hidden=!t;if(t&&ms)mt=setTimeout(()=>msg.hidden=true,ms)};
+const sync=()=>btns.forEach(b=>{const on=b.dataset.st==st,pl=on&&!au.paused;b.classList.toggle('on',on);b.classList.toggle('playing',pl);b.querySelector('i').className='fa-solid fa-'+(pl?'pause':'play');b.setAttribute('aria-pressed',pl)});
+const tryNext=()=>{clearTimeout(tm);if(ui>=urls.length){say('Không phát được – kiểm tra link stream hoặc mạng');sync();return}
+ au.src=urls[ui++];say(`Đang kết nối… (${ui}/${urls.length})`);
+ au.play().catch(e=>{if(e.name=='NotAllowedError')say('Trình duyệt chặn tự phát – bấm lại nút HOUSTON hoặc DALLAS')});
  tm=setTimeout(()=>{if(au.paused||au.readyState<3)tryNext()},9000)};
-const play=title=>{if(title)pt.textContent=title;urls=(au.dataset[st]||'').split(/\s+/).filter(Boolean);ui=0;tryNext()};
+const play=()=>{urls=(au.dataset[st]||'').split(/\s+/).filter(Boolean);ui=0;tryNext()};
 au.addEventListener('error',tryNext);
-au.addEventListener('playing',()=>{clearTimeout(tm);ps.textContent='LIVE · '+L[st]});
-pb.onclick=()=>au.paused?play():au.pause();
-au.onplay=()=>pb.innerHTML='<i class="fa-solid fa-pause"></i>';au.onpause=()=>pb.innerHTML='<i class="fa-solid fa-play"></i>';
-$$('[data-st]').forEach(b=>b.onclick=()=>{st=b.dataset.st;$$('[data-st]').forEach(x=>x.classList.toggle('on',x==b));if(!au.paused)play()});
+au.addEventListener('playing',()=>{clearTimeout(tm);say('Đang phát: '+(cur?cur+' · ':'')+L[st],3500);sync()});
+au.addEventListener('play',sync);au.addEventListener('pause',sync);
+btns.forEach(b=>b.onclick=()=>{if(b.dataset.st==st&&!au.paused){au.pause();say('');return}st=b.dataset.st;cur='';$$('.show.now').forEach(c=>c.classList.remove('now'));play();sync()});
 /* Dữ liệu Shows */
 const box=$('#showData'),base=box.dataset.imgBase;
 const shows=$$('li',box).map((li,i)=>({n:li.textContent.trim(),i,...li.dataset})),n=shows.length;
+const playShow=i=>{cur=shows[i].n;$$('.show.now').forEach(c=>c.classList.remove('now'));$$('.show[data-i="'+i+'"]').forEach(c=>c.classList.add('now'));if(au.paused)play();else say('Đang phát: '+cur+' · '+L[st],3500)};
 const card=s=>`<article class="show" style="--h:${s.i*19};--k:${s.i}" tabindex="0" role="button" aria-label="Nghe trực tiếp: ${s.n}" data-i="${s.i}"><div class="ph" style="background-image:url('${base+s.img}')"></div><i class="fa-solid fa-play go"></i><div class="meta"><small>${s.days}</small><h3>${s.n}</h3><span><i class="fa-regular fa-clock"></i> ${s.time}</span></div></article>`;
 const html=a=>a.map(card).join(''),dup=a=>html(a)+html(a);
 /* Kéo chuột / vuốt tay (pointer events) */
@@ -52,7 +56,11 @@ $$('.shows').forEach(sec=>{const fx=sec.dataset.fx,stage=$('.stage',sec);stage.c
  if(IDX[fx]){stage.classList.add('idx');stage.style.setProperty('--n',n);stage.innerHTML=`<div class="track">${html(shows)}</div>`;carousel(stage,fx,...IDX[fx],isP)}
  else if(fx=='lanes'){stage.innerHTML=[shows,[...shows].reverse()].map(a=>`<div class="strip"><div class="track">${dup(a)}</div></div>`).join('');$$('.strip',stage).forEach((s,i)=>strip(s,i?-.5:.5,0,isP))}
  else{stage.innerHTML=`<div class="strip"><div class="track">${fx=='cassette'?html(shows):dup(shows)}</div></div>`;strip($('.strip',stage),fx=='clothes'?.6:.8,fx=='cassette',isP)}
- stage.addEventListener('click',e=>{const c=e.target.closest('.show');c&&play(shows[c.dataset.i].n)});
+ stage.addEventListener('click',e=>{const c=e.target.closest('.show');c&&playShow(+c.dataset.i)});
  stage.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.show')){e.preventDefault();e.target.click()}});
 });
+/* Footer: logo cao bằng cột 2 (chỉ áp dụng từ 992px trở lên) */
+const foot=$('.foot'),c2=$('#footC2'),mq=matchMedia('(min-width:992px)');
+const fit=()=>{if(!mq.matches){foot.style.removeProperty('--fh');return}for(let i=0;i<3;i++)foot.style.setProperty('--fh',c2.offsetHeight+'px')};
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 })();

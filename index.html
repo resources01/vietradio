@@ -12,9 +12,9 @@
     <script>try { document.documentElement.dataset.bsTheme = sessionStorage.getItem('vr-theme') || 'light' } catch (e) { }</script>
 </head>
 
-<body data-bs-spy="scroll" data-bs-target="#nav" data-bs-offset="90" tabindex="0">
+<body tabindex="0">
 
-    <nav class="navbar navbar-expand-lg fixed-top vr-nav">
+    <nav class="navbar navbar-expand-xl fixed-top vr-nav">
         <div class="container">
             <a class="navbar-brand brand" href="#home"><i class="fa-solid fa-tower-broadcast"></i>
                 VIET<span>RADIO</span></a>
@@ -22,11 +22,13 @@
                 aria-controls="nav" aria-expanded="false" aria-label="Menu"><i class="fa-solid fa-bars"></i><i
                     class="fa-solid fa-xmark"></i></button>
             <div class="collapse navbar-collapse" id="nav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#shows">Shows</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
+                <div class="live-line me-auto">
+                    <span class="live-lbl"><i class="fa-solid fa-radio"></i> LIVE on VIET Radio</span>
+                    <div class="pst" role="group" aria-label="Chọn đài">
+                        <button type="button" data-st="hou" class="on" aria-pressed="false"><i class="fa-solid fa-play"></i> HOUSTON - 1560AM</button>
+                        <button type="button" data-st="dfw" aria-pressed="false"><i class="fa-solid fa-play"></i> DALLAS - 1480AM</button>
+                    </div>
+                </div>
                 <div class="tools">
                     <div class="social">
                         <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -45,8 +47,6 @@
 
     <header id="home" class="hero">
         <div class="container">
-            <p class="listen"><i class="fa-solid fa-radio"></i> Listen on VIET Radio <b>HOUSTON – 1560 AM</b> |
-                <b>DALLAS – 1480 AM</b></p>
             <div class="row g-3 hero-row">
                 <!-- <aside class="col-6 col-lg-2 order-2 order-lg-1">
                     <a class="poster" href="#contact"><img src="assets/img/poster-1.jpg" alt=""><span class="ad">Ads</span><span class="pt"><b>ON AIR</b>Quảng cáo cùng VIET Radio<small>+1 713.469.9000</small></span></a>
@@ -149,52 +149,68 @@
     <!-- Shows -->
     <section id="shows" class="shows" data-fx="marquee">
         <div class="container">
-            <h2>Shows</h2>
+            <h2>Talk Shows</h2>
             <div class="stage"></div>
         </div>
     </section>
-    <!-- <section id="shows-2" class="shows" data-fx="coverflow"><div class="container"><h2>Shows <span class="opt">Option 02</span></h2><div class="stage"></div></div></section>
-    <section id="shows-3" class="shows" data-fx="cassette"><div class="container"><h2>Shows <span class="opt">Option 03</span></h2><div class="stage"></div></div></section>
-    <section id="shows-4" class="shows" data-fx="fan"><div class="container"><h2>Shows <span class="opt">Option 04</span></h2><div class="stage"></div></div></section>
-    <section id="shows-5" class="shows" data-fx="dial"><div class="container"><h2>Shows <span class="opt">Option 05</span></h2><div class="stage"></div></div></section>
-    <section id="shows-6" class="shows" data-fx="cylinder"><div class="container"><h2>Shows <span class="opt">Option 06</span></h2><div class="stage"></div></div></section>
-    <section id="shows-7" class="shows" data-fx="wheel"><div class="container"><h2>Shows <span class="opt">Option 07</span></h2><div class="stage"></div></div></section>
-    <section id="shows-8" class="shows" data-fx="lanes"><div class="container"><h2>Shows <span class="opt">Option 08</span></h2><div class="stage"></div></div></section>
-    <section id="shows-9" class="shows" data-fx="clothes"><div class="container"><h2>Shows <span class="opt">Option 09</span></h2><div class="stage"></div></div></section> -->
-    <!-- <section id="shows-10" class="shows" data-fx="accordion"><div class="container"><h2>Shows <span class="opt">Option 10</span></h2><div class="stage"></div></div></section> -->
+    <!-- <section id="shows-2" class="shows" data-fx="coverflow"><div class="container"><h2>Talk Shows <span class="opt">Option 02</span></h2><div class="stage"></div></div></section>
+    <section id="shows-3" class="shows" data-fx="cassette"><div class="container"><h2>Talk Shows <span class="opt">Option 03</span></h2><div class="stage"></div></div></section>
+    <section id="shows-4" class="shows" data-fx="fan"><div class="container"><h2>Talk Shows <span class="opt">Option 04</span></h2><div class="stage"></div></div></section>
+    <section id="shows-5" class="shows" data-fx="dial"><div class="container"><h2>Talk Shows <span class="opt">Option 05</span></h2><div class="stage"></div></div></section>
+    <section id="shows-6" class="shows" data-fx="cylinder"><div class="container"><h2>Talk Shows <span class="opt">Option 06</span></h2><div class="stage"></div></div></section>
+    <section id="shows-7" class="shows" data-fx="wheel"><div class="container"><h2>Talk Shows <span class="opt">Option 07</span></h2><div class="stage"></div></div></section>
+    <section id="shows-8" class="shows" data-fx="lanes"><div class="container"><h2>Talk Shows <span class="opt">Option 08</span></h2><div class="stage"></div></div></section>
+    <section id="shows-9" class="shows" data-fx="clothes"><div class="container"><h2>Talk Shows <span class="opt">Option 09</span></h2><div class="stage"></div></div></section> -->
+    <!-- <section id="shows-10" class="shows" data-fx="accordion"><div class="container"><h2>Talk Shows <span class="opt">Option 10</span></h2><div class="stage"></div></div></section> -->
 
     <!-- ===== FOOTER ===== -->
+
     <footer id="contact" class="foot">
         <div class="container">
-            <div class="row g-4">
-                <div class="col-lg-6">
-                    <a class="brand" href="#home"><i class="fa-solid fa-tower-broadcast"></i> VIET<span>RADIO</span></a>
-                    <p class="mt-3">VIET Radio Houston 1560AM | Dallas 1480AM sẽ đồng hành cùng quý vị 24 giờ mỗi ngày
-                        với những chương trình tin tức cập nhật, phóng sự, hội thoại, giải trí...</p>
+            <div class="foot-grid">
+                
+                <div class="foot-c1">
+                    <a class="brand brand-lg" href="#home" aria-label="VIET Radio"><i class="fa-solid fa-tower-broadcast"></i>VIET<span>RADIO</span>
+                    </a>
                 </div>
-                <div class="col-lg-6">
+                <div class="foot-c2" id="footC2">
+                    <p class="foot-tag">Đồng hành cùng quý vị 24 giờ mỗi ngày với những chương trình tin tức cập nhật, phóng sự, hội thoại, giải trí...</p>
                     <ul class="list-unstyled contact">
-                        <!-- <li><i class="fa-solid fa-location-dot"></i><span>9999 Bellaire Blvd., Ste. 1122, Houston, TX 77036</span></li> -->
-                        <li><i class="fa-solid fa-phone"></i><a href="tel:+17134699000">+1 713.469.9000</a></li>
-                        <li><i class="fa-solid fa-envelope"></i><a
-                                href="mailto:info@vietradio.com">info@vietradio.com</a></li>
+                        <li><i class="fa-solid fa-phone"></i><a href="tel:+17134699000">+1.713.469.9000</a></li>
+                        <li><i class="fa-solid fa-envelope"></i><a href="mailto:info@vietradio.com">info@vietradio.com</a></li>
                     </ul>
                 </div>
+                
             </div>
             <p class="copy">© 2026 VIET Radio</p>
         </div>
     </footer>
 
-    <div class="player" id="player">
-        <button id="pBtn" class="pbtn" aria-label="Play / Pause"><i class="fa-solid fa-play"></i></button>
-        <div class="pinfo"><b id="pTitle">VIET Radio – Live</b><small id="pSub">Bấm vào một show để nghe trực
-                tiếp</small></div>
-        <div class="pst"><button data-st="hou" class="on">HOU 1560 AM</button><button data-st="dfw">DFW 1480 AM</button>
+
+    <!-- <footer id="contact" class="foot">
+        <div class="container">
+            <div class="foot-grid">
+                <div class="foot-c1">
+                    <a class="brand brand-lg" href="#home" aria-label="VIET Radio"><i class="fa-solid fa-tower-broadcast"></i>VIET<span>RADIO</span>
+                    </a>
+                </div>
+                <div class="foot-c2" id="footC2">
+                    <p class="foot-tag">Đồng hành cùng quý vị 24 giờ mỗi ngày với những chương trình tin tức cập nhật, phóng sự, hội thoại, giải trí...</p>
+                    <ul class="list-unstyled contact">
+                        <li><i class="fa-solid fa-location-dot"></i><span>9999 Bellaire Blvd., Ste. 1122, Houston, TX 77036</span></li>
+                        <li><i class="fa-solid fa-phone"></i><a href="tel:+17134699000">+1.713.469.9000</a></li>
+                        <li><i class="fa-solid fa-envelope"></i><a href="mailto:info@vietradio.com">info@vietradio.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="copy">© 2026 VIET Radio</p>
         </div>
-        <audio id="audio" preload="none"
-            data-hou="https://ice1.somafm.com/groovesalad-128-mp3 https://ice.somafm.com/groovesalad https://stream.radioparadise.com/mp3-128"
-            data-dfw="https://ice1.somafm.com/illstreet-128-mp3 https://ice.somafm.com/illstreet https://stream.radioparadise.com/mp3-128"></audio>
-    </div>
+    </footer> -->
+
+    <audio id="audio" preload="none"
+        data-hou="https://ice1.somafm.com/groovesalad-128-mp3 https://ice.somafm.com/groovesalad https://stream.radioparadise.com/mp3-128"
+        data-dfw="https://ice1.somafm.com/illstreet-128-mp3 https://ice.somafm.com/illstreet https://stream.radioparadise.com/mp3-128"></audio>
+    <div id="liveMsg" class="live-msg" role="status" aria-live="polite" hidden></div>
 
     <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
