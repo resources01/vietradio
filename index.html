@@ -16,13 +16,18 @@
 
     <nav class="navbar navbar-expand-xl fixed-top vr-nav">
         <div class="container">
-            <a class="navbar-brand brand brand-lgg" href="#home">
-                <i class="fa-solid fa-tower-broadcast"></i>
-                <div>VIET<span>RADIO</span></div>
-            </a>
+            <a class="navbar-brand brand" href="#home"><i class="fa-solid fa-tower-broadcast"></i>
+                VIET<span>RADIO</span></a>
+            <button type="button" id="liveToggle" class="live-toggle" aria-expanded="false" aria-controls="liveTray"><span class="dot"></span> LIVE <i class="fa-solid fa-chevron-down chev"></i></button>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
                 aria-controls="nav" aria-expanded="false" aria-label="Menu"><i class="fa-solid fa-bars"></i><i
                     class="fa-solid fa-xmark"></i></button>
+            <div id="liveTray" class="live-tray">
+                <div class="pst" role="group" aria-label="Chọn đài">
+                    <button type="button" data-st="hou" class="on" aria-pressed="false"><i class="fa-solid fa-play"></i> HOUSTON - 1560AM</button>
+                    <button type="button" data-st="dfw" aria-pressed="false"><i class="fa-solid fa-play"></i> DALLAS - 1480AM</button>
+                </div>
+            </div>
             <div class="collapse navbar-collapse" id="nav">
                 <div class="live-line me-auto">
                     <span class="live-lbl"><i class="fa-solid fa-radio"></i> LIVE on VIET Radio</span>
@@ -81,7 +86,7 @@
                                 </picture>
                                 <div class="cap">
                                     <h2>VIET RADIO</h2>
-                                    <p>Houston 1560AM | Dallas 1480AM</p><a class="btn btn-vr" href="#shows">More
+                                    <p>Houston 1560 AM | Dallas 1480 AM</p><a class="btn btn-vr" href="#shows">More
                                         information</a>
                                 </div>
                             </div>
@@ -96,7 +101,7 @@
                                     <picture>
                                         <source media="(max-width:991.98px)" srcset="assets/img/poster-2-m.jpg"><img
                                             src="assets/img/poster-2.jpg" alt="">
-                                    </picture><span class="ad">Ads</span><span class="pt"><b>TÀI TRỢ</b>Đồng hành<br>cùng
+                                    </picture><span class="ad">Ads</span><span class="pt"><b>TÀI TRỢ</b>Đồng hành cùng
                                         chương trình<small>info@vietradio.com</small></span>
                                 </a></div>
                             <div class="carousel-item"><a class="poster" href="#contact">
@@ -104,13 +109,14 @@
                                         <source media="(max-width:991.98px)" srcset="assets/img/poster-1-m.jpg"><img
                                             src="assets/img/poster-1.jpg" alt="">
                                     </picture><span class="ad">Ads</span><span class="pt"><b>ON AIR</b>Quảng cáo cùng
-                                        VIET Radio<small>+1.713.469.9000</small></span>
+                                        VIET Radio<small>+1 713.469.9000</small></span>
                                 </a></div>
                             <div class="carousel-item"><a class="poster" href="#home">
                                     <picture>
                                         <source media="(max-width:991.98px)" srcset="assets/img/poster-3-m.jpg"><img
                                             src="assets/img/poster-3.jpg" alt="">
-                                    </picture><span class="ad">Ads</span><span class="pt"><b>LIVE 24/7</b>Houston 1560AM<br>Dallas 1480AM<small>www.VIETRADIO.com</small></span>
+                                    </picture><span class="ad">Ads</span><span class="pt"><b>LIVE 24/7</b>Houston 1560
+                                        AM | Dallas 1480 AM<small>vietradio.com</small></span>
                                 </a></div>
                         </div>
                     </div>
@@ -165,51 +171,24 @@
     <!-- <section id="shows-10" class="shows" data-fx="accordion"><div class="container"><h2>Talk Shows <span class="opt">Option 10</span></h2><div class="stage"></div></div></section> -->
 
     <!-- ===== FOOTER ===== -->
-
     <footer id="contact" class="foot">
         <div class="container">
-            
             <div class="foot-grid">
-                
                 <div class="foot-c1">
-                    <a class="brand brand-lg" href="#home" aria-label="VIET Radio">
-                        <i class="fa-solid fa-tower-broadcast"></i>
-                            <div>VIET<span>RADIO</span></div>
-                    </a>
+                    <a class="brand brand-foot" href="#home" aria-label="VIET Radio"><i class="fa-solid fa-tower-broadcast"></i> VIET<span>RADIO</span></a>
                 </div>
-                <div class="foot-c2" id="footC2">
+                <div class="foot-c2">
                     <p class="foot-tag">Đồng hành cùng quý vị 24 giờ mỗi ngày với những chương trình tin tức cập nhật, phóng sự, hội thoại, giải trí...</p>
                     <ul class="list-unstyled contact">
+                        <!-- <li><i class="fa-solid fa-location-dot"></i><span>9999 Bellaire Blvd., Ste. 1122, Houston, TX 77036</span></li> -->
                         <li><i class="fa-solid fa-phone"></i><a href="tel:+17134699000">+1.713.469.9000</a></li>
                         <li><i class="fa-solid fa-envelope"></i><a href="mailto:info@vietradio.com">info@vietradio.com</a></li>
                     </ul>
                 </div>
-                
             </div>
             <p class="copy">© 2026 VIET Radio</p>
         </div>
     </footer>
-
-
-    <!-- <footer id="contact" class="foot">
-        <div class="container">
-            <div class="foot-grid">
-                <div class="foot-c1">
-                    <a class="brand brand-lg" href="#home" aria-label="VIET Radio"><i class="fa-solid fa-tower-broadcast"></i>VIET<span>RADIO</span>
-                    </a>
-                </div>
-                <div class="foot-c2" id="footC2">
-                    <p class="foot-tag">Đồng hành cùng quý vị 24 giờ mỗi ngày với những chương trình tin tức cập nhật, phóng sự, hội thoại, giải trí...</p>
-                    <ul class="list-unstyled contact">
-                        <li><i class="fa-solid fa-location-dot"></i><span>9999 Bellaire Blvd., Ste. 1122, Houston, TX 77036</span></li>
-                        <li><i class="fa-solid fa-phone"></i><a href="tel:+17134699000">+1.713.469.9000</a></li>
-                        <li><i class="fa-solid fa-envelope"></i><a href="mailto:info@vietradio.com">info@vietradio.com</a></li>
-                    </ul>
-                </div>
-            </div>
-            <p class="copy">© 2026 VIET Radio</p>
-        </div>
-    </footer> -->
 
     <audio id="audio" preload="none"
         data-hou="https://ice1.somafm.com/groovesalad-128-mp3 https://ice.somafm.com/groovesalad https://stream.radioparadise.com/mp3-128"

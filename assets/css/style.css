@@ -83,7 +83,7 @@ footer {
 
 .brand i {
     color: var(--red);
-    margin-right: .2rem;
+    margin-right: .3rem;
     font-size: 1.3rem
 }
 
@@ -200,7 +200,7 @@ footer {
 
 .shows {
     position: relative;
-    padding: 40px 0 40px;
+    padding: 64px 0 56px;
     overflow: hidden;
     border-top: 1px solid var(--line)
 }
@@ -1160,7 +1160,7 @@ footer {
     }
 }
 
-/* ===== v10: Navbar LIVE, căn đáy banner, footer 2 cột, bỏ thanh player ===== */
+/* ===== v11: Navbar LIVE (desktop) + nút LIVE trượt ra (mobile), căn đáy banner, footer 2 cột, bỏ thanh player ===== */
 body {
     padding-bottom: 0
 }
@@ -1183,38 +1183,143 @@ body {
     margin-right: .35rem
 }
 
+.pst {
+    display: flex
+}
+
 .pst button {
     display: inline-flex;
     align-items: center;
     gap: .5rem;
-    cursor: pointer
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    padding: .45rem .9rem;
+    font-size: .85rem;
+    font-weight: 600
 }
 
 .pst button i {
     font-size: .7rem
 }
 
-.live-line .pst button {
-    padding: .45rem .9rem;
-    font-size: .85rem
+.pst button.on {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff
+}
+
+.live-toggle,
+.live-tray {
+    display: none
 }
 
 @media(max-width:1199.98px) {
     .live-line {
-        margin: 0;
-        padding: 1.1rem 0 .3rem;
-        flex-direction: column;
-        align-items: stretch
+        display: none
     }
 
-    .live-line .pst {
-        width: 100%
+    .live-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        margin: 0 .7rem 0 auto;
+        height: 44px;
+        padding: 0 .95rem;
+        border: 0;
+        border-radius: 22px;
+        background: var(--red);
+        color: #fff;
+        font: 700 .85rem var(--bs-body-font-family);
+        letter-spacing: .05em;
+        cursor: pointer
     }
 
-    .live-line .pst button {
+    .live-toggle .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #fff;
+        animation: pulse 1.4s ease-in-out infinite
+    }
+
+    .live-toggle.playing .dot {
+        animation-duration: .55s
+    }
+
+    .live-toggle .chev {
+        font-size: .65rem;
+        transition: transform .3s
+    }
+
+    .live-toggle[aria-expanded=true] .chev {
+        transform: rotate(180deg)
+    }
+
+    .live-tray {
+        display: block;
+        flex: 0 0 calc(100% + 24px);
+        margin: 0 -12px;
+        max-height: 0;
+        overflow: hidden;
+        background: var(--bg);
+        border-top: 1px solid transparent;
+        transition: max-height .35s ease
+    }
+
+    .live-tray.open {
+        max-height: 96px;
+        border-top-color: var(--line);
+        box-shadow: 0 14px 24px rgba(0, 0, 0, .18)
+    }
+
+    .live-tray .pst {
+        width: 100%;
+        gap: .6rem;
+        padding: .8rem 16px 1rem
+    }
+
+    .live-tray .pst button {
         flex: 1;
         justify-content: center;
-        padding: .7rem .4rem
+        padding: .7rem .3rem;
+        font-size: .78rem;
+        white-space: nowrap;
+        transform: translateX(-18px);
+        opacity: 0;
+        transition: transform .4s .1s, opacity .4s .1s, background .2s
+    }
+
+    .live-tray .pst button:nth-child(2) {
+        transition-delay: .22s, .22s, 0s
+    }
+
+    .live-tray.open .pst button {
+        transform: none;
+        opacity: 1
+    }
+}
+
+@media(max-width:359.98px) {
+    .live-tray.open {
+        max-height: 150px
+    }
+
+    .live-tray .pst {
+        flex-direction: column
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: .25
     }
 }
 
@@ -1253,6 +1358,12 @@ body {
     }
 }
 
+.cap p {
+    display: table;
+    margin: 0 auto 1.1rem
+}
+
+/* footer: 2 cột, logo 1 hàng như Navbar, màu theo giao diện Light/Dark */
 .foot {
     background: color-mix(in srgb, var(--ink) 7%, var(--bg));
     color: var(--ink);
@@ -1263,54 +1374,32 @@ body {
     color: #0022a0
 }
 
+.brand-foot {
+    font-size: 2.6rem;
+    white-space: nowrap
+}
+
+.brand-foot i {
+    font-size: .8em;
+    margin-right: .15em
+}
+
 .foot-grid {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 2.5rem;
-    align-items: stretch
-}
-
-.foot-c1 {
-    display: flex;
     align-items: center
 }
 
-.brand-lgg {
-    display: flex;
-    align-items: center;
-    gap: .18em;
-    font-size: 26px;
-    line-height: 1
-}
-.brand-lgg i {
-    font-size: 0.8em;
-    margin: 0 .1em 0 0
-}
-
-.brand-lg {
-    display: flex;
-    align-items: center;
-    gap: .18em;
-    font-size: 45px;
-    line-height: 1
-}
-
-.brand-lg i {
-    font-size: 0.8em;
-    margin: 0 .1em 0 0
-}
-
-.brand-lg .bt {
-    display: flex;
-    flex-direction: column;
-    line-height: .92;
-    color: inherit
+.foot-c1 {
+    padding-right: 2.5rem;
+    border-right: 1px solid var(--line)
 }
 
 .foot-tag {
-    margin: 0 0 5px;
+    margin: 0 0 1rem;
     font-size: 1.05rem;
-    line-height: 1.5
+    line-height: 1.55
 }
 
 .contact {
@@ -1329,7 +1418,7 @@ body {
 
 .contact li+li::before {
     content: "|";
-    margin: 0 1.2rem;
+    margin: 0 .6rem 0 1.2rem;
     color: var(--mut)
 }
 
@@ -1360,18 +1449,14 @@ body {
         gap: 1.4rem
     }
 
-    .brand-lg {
-        font-size: 2rem
+    .foot-c1 {
+        padding: 0;
+        border: 0
     }
-}
 
-.contact li+li::before {
-    margin: 0 .6rem 0 1.2rem
-}
-
-.cap p {
-    display: table;
-    margin: 0 auto 1.1rem
+    .brand-foot {
+        font-size: 2.2rem
+    }
 }
 
 @media(max-width:575.98px) {
@@ -1383,4 +1468,9 @@ body {
     .contact li+li::before {
         display: none
     }
+}
+
+.live-msg {
+    width: max-content;
+    text-align: center
 }

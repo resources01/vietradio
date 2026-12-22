@@ -7,12 +7,14 @@ const tb=$('#themeBtn'),setT=t=>{d.dataset.bsTheme=t;save('vr-theme',t);tb.inner
 setT(d.dataset.bsTheme);tb.onclick=()=>setT(d.dataset.bsTheme=='dark'?'light':'dark');
 /* Đóng menu mobile sau khi chọn */
 $$('#nav .nav-link').forEach(a=>a.addEventListener('click',()=>bootstrap.Collapse.getInstance($('#nav'))?.hide()));
-/* Player: không còn thanh player. Bấm nút HOUSTON / DALLAS hoặc bấm vào một show để nghe trực tiếp.
-   Mỗi đài có thể có NHIỀU link (cách nhau bằng khoảng trắng), link nào lỗi thì tự thử link kế tiếp. */
-const au=$('#audio'),msg=$('#liveMsg'),btns=$$('[data-st]'),L={hou:'Houston 1560AM',dfw:'Dallas 1480AM'};
+/* Player: không có thanh player. Bấm nút HOUSTON / DALLAS (trên Navbar, hoặc nút LIVE trượt ra trên Mobile)
+   hoặc bấm vào một show để nghe trực tiếp. Mỗi đài có thể có NHIỀU link (cách nhau bằng khoảng trắng),
+   link nào lỗi thì tự thử link kế tiếp. */
+const au=$('#audio'),msg=$('#liveMsg'),btns=$$('[data-st]'),lt=$('#liveToggle'),tray=$('#liveTray'),L={hou:'Houston 1560AM',dfw:'Dallas 1480AM'};
 let st='hou',urls=[],ui=0,tm,mt,cur='';
+const trayOpen=o=>{tray.classList.toggle('open',o);lt.setAttribute('aria-expanded',o)};
 const say=(t,ms)=>{clearTimeout(mt);msg.textContent=t;msg.hidden=!t;if(t&&ms)mt=setTimeout(()=>msg.hidden=true,ms)};
-const sync=()=>btns.forEach(b=>{const on=b.dataset.st==st,pl=on&&!au.paused;b.classList.toggle('on',on);b.classList.toggle('playing',pl);b.querySelector('i').className='fa-solid fa-'+(pl?'pause':'play');b.setAttribute('aria-pressed',pl)});
+const sync=()=>{lt.classList.toggle('playing',!au.paused);btns.forEach(b=>{const on=b.dataset.st==st,pl=on&&!au.paused;b.classList.toggle('on',on);b.classList.toggle('playing',pl);b.querySelector('i').className='fa-solid fa-'+(pl?'pause':'play');b.setAttribute('aria-pressed',pl)})};
 const tryNext=()=>{clearTimeout(tm);if(ui>=urls.length){say('Không phát được – kiểm tra link stream hoặc mạng');sync();return}
  au.src=urls[ui++];say(`Đang kết nối… (${ui}/${urls.length})`);
  au.play().catch(e=>{if(e.name=='NotAllowedError')say('Trình duyệt chặn tự phát – bấm lại nút HOUSTON hoặc DALLAS')});
@@ -21,6 +23,9 @@ const play=()=>{urls=(au.dataset[st]||'').split(/\s+/).filter(Boolean);ui=0;tryN
 au.addEventListener('error',tryNext);
 au.addEventListener('playing',()=>{clearTimeout(tm);say('Đang phát: '+(cur?cur+' · ':'')+L[st],3500);sync()});
 au.addEventListener('play',sync);au.addEventListener('pause',sync);
+lt.onclick=()=>{const o=!tray.classList.contains('open');if(o)bootstrap.Collapse.getInstance($('#nav'))?.hide();trayOpen(o)};
+$('#nav').addEventListener('show.bs.collapse',()=>trayOpen(false));
+document.addEventListener('click',e=>{if(!e.target.closest('.vr-nav'))trayOpen(false)});
 btns.forEach(b=>b.onclick=()=>{if(b.dataset.st==st&&!au.paused){au.pause();say('');return}st=b.dataset.st;cur='';$$('.show.now').forEach(c=>c.classList.remove('now'));play();sync()});
 /* Dữ liệu Shows */
 const box=$('#showData'),base=box.dataset.imgBase;
@@ -59,8 +64,4 @@ $$('.shows').forEach(sec=>{const fx=sec.dataset.fx,stage=$('.stage',sec);stage.c
  stage.addEventListener('click',e=>{const c=e.target.closest('.show');c&&playShow(+c.dataset.i)});
  stage.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.show')){e.preventDefault();e.target.click()}});
 });
-/* Footer: logo cao bằng cột 2 (chỉ áp dụng từ 992px trở lên) */
-const foot=$('.foot'),c2=$('#footC2'),mq=matchMedia('(min-width:992px)');
-const fit=()=>{if(!mq.matches){foot.style.removeProperty('--fh');return}for(let i=0;i<3;i++)foot.style.setProperty('--fh',c2.offsetHeight+'px')};
-fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 })();
