@@ -296,7 +296,7 @@ footer {
     overflow-x: auto;
     scrollbar-width: none;
     cursor: grab;
-    padding: 6px 2px 14px
+    padding: 6px 2px 0px
 }
 
 .strip::-webkit-scrollbar {
