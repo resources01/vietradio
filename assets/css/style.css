@@ -200,7 +200,7 @@ footer {
 
 .shows {
     position: relative;
-    padding: 64px 0 56px;
+    padding: 40px 0 40px;
     overflow: hidden;
     border-top: 1px solid var(--line)
 }
@@ -1367,7 +1367,7 @@ body {
 .foot {
     background: color-mix(in srgb, var(--ink) 7%, var(--bg));
     color: var(--ink);
-    padding: 48px 0 22px
+    padding: 40px 0 22px
 }
 
 .foot .brand {
@@ -1399,7 +1399,7 @@ body {
 .foot-tag {
     margin: 0 0 1rem;
     font-size: 1.05rem;
-    line-height: 1.55
+    line-height: .5
 }
 
 .contact {
